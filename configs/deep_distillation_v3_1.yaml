@@ -1,0 +1,82 @@
+# OpenHandDraw-Sim V3.1 Deep Distillation Configuration
+# Preserves lightweight/fast mode separately; deep mode never silently downgrades sampling.
+
+schema_version: "3.1"
+mode: "deep"
+
+d01_full_video_parser:
+  # null = parse 100% of frames sequentially (no 720-frame cap, no 120s cap)
+  max_scan_frames: null
+  max_duration_s: null
+  frame_stride: 1
+  chunk_frames: 1800
+  analysis_max_width: 720
+  static_max_diff_thresh: 3.0
+  border_motion_thresh: 2.5
+  layer_toggle_area_frac: 0.06
+  scene_cut_mean_diff_thresh: 28.0
+  min_active_px: 10
+  min_erase_px: 24
+  persist_chunk_cache: true
+
+d02_motion_inversion:
+  # Track at native video FPS across ALL valid active segments (no 120s cap)
+  use_native_fps: true
+  max_dense_seconds: null
+  max_candidates_per_frame: 6
+  max_tip_jump_px: 52.0
+  lift_gap_ms: 200.0
+  min_tip_samples_for_valid_stroke: 4
+  min_strokes_for_kinematic_claim: 25
+  min_power_law_r2: 0.30
+  mark_darkness_as_pressure: false  # Strictly forbidden
+
+d03_semantic_workflow:
+  use_time_ratio_only: false
+  build_workflow_graph: true
+  track_region_switches: true
+  track_correction_loops: true
+
+d04_multi_round_cognitive:
+  architecture: "sharded_five_round_plus_cross_shard_induction_and_global_fusion"
+  rounds:
+    - factual_observation
+    - technique_analysis
+    - cognitive_inference
+    - cross_validation
+    - knowledge_compilation
+  # Formal deep distillation initial visual frame budget for ~260k-frame videos (10000-30000)
+  visual_frame_budget_min: 10000
+  visual_frame_budget_max: 30000
+  visual_frame_budget_initial: 12000
+  allow_dynamic_budget_expansion: true
+  # No fixed 12-event cap; dynamically allocate shards across all valid events/stages/regions
+  max_event_sequences: null
+  events_per_shard: 8
+  storyboard_tile_count: 16
+  storyboard_tile_resolution_px: [512, 384]
+  filmstrip_frames_per_event: 8
+  filmstrip_tile_resolution_px: [640, 480]
+  # Coverage gates required BEFORE any saturation early-stop is allowed
+  min_stage_coverage_ratio: 0.85
+  min_object_coverage_ratio: 0.85
+  min_event_kind_coverage_ratio: 0.80
+  min_info_gain_to_continue: 0.05
+  reinvoke_visual_clips_in_round3_and_round4: true
+  never_label_inference_as_explicit_intent: true
+
+d05_conditional_style_modeling:
+  unlimited_kc_ke_items: true
+  min_samples_per_condition_for_high_conf: 25
+  separate_general_theory_vs_personal_style: true
+
+d06_knowledge_graph_compiler:
+  preserve_dkh_skill_ir_pdl: true
+  require_runtime_purpose_tag: true
+
+d07_long_horizon_budget:
+  enable_checkpoint_resume: true
+  max_retries_per_call: 3
+  deduplicate_by_semantic_hash: true
+  # On budget exhaustion: save checkpoint & return BUDGET_EXHAUSTED_CHECKPOINTED (never downgrade)
+  on_budget_exhausted: "checkpoint_and_stop"

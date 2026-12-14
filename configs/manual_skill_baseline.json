@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "library_version": "manual_baseline_v1.2",
+  "skills": [
+    {
+      "schema_version": "1.0",
+      "skill_id": "manual_head_25d_draft",
+      "knowledge_layer": "general_art_fundamentals",
+      "scope": {
+        "object_type": "head",
+        "stage": "structure_draft",
+        "style": "anime_pencil",
+        "artist_id": "manual_engineering_baseline"
+      },
+      "requires": ["canvas_initialized"],
+      "produces": ["head_structure_ready"],
+      "steps": [
+        {"op": "FIT_HEAD_ELLIPSOID_25D", "target": "$object"}
+      ],
+      "constraints": ["light_construction_pressure"],
+      "fallback": "none",
+      "evidence": [
+        {
+          "evidence_id": "MANUAL_BASELINE_01",
+          "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "classification": "inferred"
+        }
+      ],
+      "lifecycle_state": "EXECUTABLE"
+    },
+    {
+      "schema_version": "1.0",
+      "skill_id": "manual_hand_blocks_draft",
+      "knowledge_layer": "general_art_fundamentals",
+      "scope": {
+        "object_type": "hand",
+        "stage": "structure_draft",
+        "style": "anime_pencil",
+        "artist_id": "manual_engineering_baseline"
+      },
+      "requires": ["canvas_initialized"],
+      "produces": ["hand_structure_ready"],
+      "steps": [
+        {"op": "FIT_HAND_JOINT_BLOCKS", "target": "$object"}
+      ],
+      "constraints": ["light_construction_pressure"],
+      "fallback": "none",
+      "evidence": [
+        {
+          "evidence_id": "MANUAL_BASELINE_02",
+          "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "classification": "inferred"
+        }
+      ],
+      "lifecycle_state": "EXECUTABLE"
+    },
+    {
+      "schema_version": "1.0",
+      "skill_id": "manual_hair_arch_draft",
+      "knowledge_layer": "general_art_fundamentals",
+      "scope": {
+        "object_type": "hair_group",
+        "stage": "structure_draft",
+        "style": "anime_pencil",
+        "artist_id": "manual_engineering_baseline"
+      },
+      "requires": ["head_structure_ready"],
+      "produces": ["hair_flow_ready"],
+      "steps": [
+        {"op": "BUILD_HAIR_FLOW_GUIDE", "target": "$object"}
+      ],
+      "constraints": ["light_construction_pressure"],
+      "fallback": "none",
+      "evidence": [
+        {
+          "evidence_id": "MANUAL_BASELINE_03",
+          "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "classification": "inferred"
+        }
+      ],
+      "lifecycle_state": "EXECUTABLE"
+    },
+    {
+      "schema_version": "1.0",
+      "skill_id": "manual_eye_layered_lineart",
+      "knowledge_layer": "general_art_fundamentals",
+      "scope": {
+        "object_type": "eye",
+        "stage": "lineart",
+        "style": "anime_pencil",
+        "artist_id": "manual_engineering_baseline"
+      },
+      "requires": ["head_structure_ready"],
+      "produces": ["eye_contours_committed"],
+      "conditions": [
+        {"operator": "gte", "field": "stroke_count", "value": 1}
+      ],
+      "steps": [
+        {"op": "DRAW_CURVE", "target": "$object.upper_lid", "motor": "contour_precise"},
+        {"op": "DRAW_GROUP", "target": "$object.iris_ring", "motor": "contour_precise"},
+        {"op": "DRAW_GROUP", "target": "$object.lower_lid_and_details", "motor": "contour_precise"}
+      ],
+      "constraints": ["preserve_target_geometry", "respect_occlusion_precedence", "bounded_brush_width"],
+      "fallback": "generic_visible_contour",
+      "evidence": [
+        {
+          "evidence_id": "MANUAL_BASELINE_04",
+          "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "classification": "inferred"
+        }
+      ],
+      "lifecycle_state": "EXECUTABLE"
+    },
+    {
+      "schema_version": "1.0",
+      "skill_id": "manual_eye_shading_and_wash",
+      "knowledge_layer": "general_art_fundamentals",
+      "scope": {
+        "object_type": "eye",
+        "stage": "shading_wash",
+        "style": "anime_pencil",
+        "artist_id": "manual_engineering_baseline"
+      },
+      "requires": ["lineart_boundary_ready", "eye_contours_committed"],
+      "produces": ["eye_shading_done"],
+      "conditions": [
+        {"operator": "eq", "field": "has_chromatic_wash", "value": true}
+      ],
+      "steps": [
+        {"op": "DRAW_HATCHING_PATCH", "target": "$object.directional_shading_hatch", "motor": "quick_hatch"},
+        {"op": "APPLY_SOFT_WASH", "target": "$object.fills_and_washes", "motor": "soft_wash_slow"}
+      ],
+      "constraints": ["preserve_target_geometry", "protect_specular_highlights"],
+      "fallback": "generic_visible_contour",
+      "evidence": [
+        {
+          "evidence_id": "MANUAL_BASELINE_05",
+          "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "classification": "inferred"
+        }
+      ],
+      "lifecycle_state": "EXECUTABLE"
+    },
+    {
+      "schema_version": "1.0",
+      "skill_id": "manual_eye_highlight_cleanup",
+      "knowledge_layer": "general_art_fundamentals",
+      "scope": {
+        "object_type": "eye",
+        "stage": "refinement",
+        "style": "anime_pencil",
+        "artist_id": "manual_engineering_baseline"
+      },
+      "requires": ["lineart_boundary_ready", "eye_contours_committed"],
+      "produces": ["highlight_cleaned"],
+      "steps": [
+        {"op": "CLEAN_HIGHLIGHT_OR_OVERSHOOT", "target": "$object"}
+      ],
+      "constraints": ["protect_specular_highlights"],
+      "fallback": "none",
+      "evidence": [
+        {
+          "evidence_id": "MANUAL_BASELINE_06",
+          "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "classification": "inferred"
+        }
+      ],
+      "lifecycle_state": "EXECUTABLE"
+    }
+  ],
+  "capability_gaps": []
+}

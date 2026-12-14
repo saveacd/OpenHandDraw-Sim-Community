@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "ontology_id": "ohd_anime_sketch_ontology_v1.0",
+  "coordinate_policy": {
+    "default_space": "canvas_px",
+    "allowed_spaces": ["canvas_px", "object_norm_01"],
+    "forbid_device_screen_coords_in_ir": true,
+    "time_unit": "ms",
+    "pressure_range": [0.0, 1.0],
+    "color_space": "sRGB"
+  },
+  "drawing_stages": [
+    {
+      "stage_id": "layout",
+      "order": 1,
+      "goal": "Proportion, bounding envelope, center axis, symmetry anchor",
+      "eval_focus": "bbox_and_landmark_proportion"
+    },
+    {
+      "stage_id": "structure_draft",
+      "order": 2,
+      "goal": "2.5D head cranium ellipsoid, jaw cone, eye/brow guide, glasses bridge, hand palm/finger joint blocks, hair flow guide",
+      "eval_focus": "structural_consistency_low_opacity_layer"
+    },
+    {
+      "stage_id": "lineart",
+      "order": 3,
+      "goal": "Primary contours, facial features, glasses frame, finger boundaries, hair clump paired boundaries, braid segments",
+      "eval_focus": "contour_chamfer_skeleton_f1_occlusion"
+    },
+    {
+      "stage_id": "shading_wash",
+      "order": 4,
+      "goal": "Directional pencil hatching on neck/collar/ribbons, solid pupil/lash fills, subtle iris color wash",
+      "eval_focus": "ink_tone_value_and_chroma"
+    },
+    {
+      "stage_id": "refinement",
+      "order": 5,
+      "goal": "Fine stray hair strands, tear highlights, tip taper cleanup, residual verification & bounded local correction",
+      "eval_focus": "full_dual_objective_verification"
+    }
+  ],
+  "object_types": {
+    "character": {"parent_types": [null], "layer_group": "root"},
+    "head": {"parent_types": ["character"], "has_25d_proxy": true},
+    "cranium_guide": {"parent_types": ["head"], "role": "structural_guide"},
+    "facial_cross_axis": {"parent_types": ["head"], "role": "structural_guide"},
+    "jaw_contour": {"parent_types": ["head"], "role": "primary_contour"},
+    "eye": {"parent_types": ["head"], "paired_lr": true, "key_detail_roi": true},
+    "iris_pupil": {"parent_types": ["eye"], "supports_wash": true, "supports_solid_fill": true},
+    "eyebrow": {"parent_types": ["head"], "paired_lr": true},
+    "nose": {"parent_types": ["head"]},
+    "mouth": {"parent_types": ["head"]},
+    "tear_drop": {"parent_types": ["eye", "head"], "role": "secondary_detail"},
+    "eyewear_glasses": {"parent_types": ["head", "character"], "key_detail_roi": true},
+    "hair_group": {"parent_types": ["character", "head"]},
+    "hair_bang_guide": {"parent_types": ["hair_group"], "role": "structural_guide"},
+    "hair_clump": {"parent_types": ["hair_group"], "key_detail_roi": true},
+    "hair_braid": {"parent_types": ["hair_group"], "paired_lr": true, "key_detail_roi": true},
+    "hair_ribbon": {"parent_types": ["hair_group", "hair_braid"]},
+    "hand": {"parent_types": ["character"], "paired_lr": true, "has_25d_proxy": true, "key_detail_roi": true},
+    "palm_block": {"parent_types": ["hand"], "role": "structural_guide"},
+    "finger_chain": {"parent_types": ["hand"], "key_detail_roi": true},
+    "attire_collar": {"parent_types": ["character"], "supports_hatching": true},
+    "hatching_patch": {"parent_types": ["head", "attire_collar", "hair_ribbon", "hand"], "role": "hatching_shade"},
+    "generic_contour_group": {"parent_types": ["character", "head", "hair_group", "hand", "attire_collar"]}
+  },
+  "alias_map": {
+    "left_eye": "eye",
+    "right_eye": "eye",
+    "glasses": "eyewear_glasses",
+    "spectacles": "eyewear_glasses",
+    "braid": "hair_braid",
+    "ribbon": "hair_ribbon",
+    "collar": "attire_collar",
+    "fingers": "finger_chain",
+    "bangs": "hair_clump",
+    "strand": "hair_clump"
+  },
+  "unknown_semantic_policy": "ROUTE_TO_UNRESOLVED_QUEUE_NEVER_SILENT_COERCE"
+}

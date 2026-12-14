@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "ohd_operation_registry_v1.0",
+  "policy": "LLM skills and compilers may ONLY invoke operations registered in this table. Missing capabilities MUST emit a capability_gap record.",
+  "primitives": {
+    "FIT_HEAD_ELLIPSOID_25D": {
+      "version": "1.0",
+      "entrypoint": "src.semantic_graph.structure_proxies:fit_head_ellipsoid_proxy",
+      "stage": "structure_draft",
+      "inputs": ["ArtworkObject(head)"],
+      "outputs": ["Ellipsoid25DProxy", "VariableWidthPolyline(guides)"],
+      "preconditions": ["canvas_initialized"],
+      "postconditions": ["head_structure_ready"],
+      "supported_backends": ["offline", "krita", "android"],
+      "budget_ms": 50
+    },
+    "FIT_HAND_JOINT_BLOCKS": {
+      "version": "1.0",
+      "entrypoint": "src.semantic_graph.structure_proxies:fit_hand_joint_proxy",
+      "stage": "structure_draft",
+      "inputs": ["ArtworkObject(hand)"],
+      "outputs": ["JointChain2D", "Polygon2D(palm_block)"],
+      "preconditions": ["canvas_initialized"],
+      "postconditions": ["hand_structure_ready"],
+      "supported_backends": ["offline", "krita", "android"],
+      "budget_ms": 50
+    },
+    "BUILD_HAIR_FLOW_GUIDE": {
+      "version": "1.0",
+      "entrypoint": "src.semantic_graph.structure_proxies:build_hair_arch_guide",
+      "stage": "structure_draft",
+      "inputs": ["ArtworkObject(hair_group)", "Ellipsoid25DProxy"],
+      "outputs": ["VariableWidthPolyline(hair_arch)"],
+      "preconditions": ["head_structure_ready"],
+      "postconditions": ["hair_flow_ready"],
+      "supported_backends": ["offline", "krita", "android"],
+      "budget_ms": 40
+    },
+    "DRAW_CURVE": {
+      "version": "1.0",
+      "entrypoint": "src.compiler.primitive_ops:op_draw_curve",
+      "stage": "any",
+      "inputs": ["VariableWidthPolyline", "motor_profile_ref", "brush_ref"],
+      "outputs": ["DRAW_STROKE"],
+      "preconditions": ["layer_selected"],
+      "postconditions": ["stroke_committed"],
+      "supported_backends": ["offline", "krita", "android"],
+      "budget_ms": 20
+    },
+    "DRAW_GROUP": {
+      "version": "1.0",
+      "entrypoint": "src.compiler.primitive_ops:op_draw_group",
+      "stage": "any",
+      "inputs": ["list[VariableWidthPolyline]", "motor_profile_ref", "brush_ref"],
+      "outputs": ["list[DRAW_STROKE]"],
+      "preconditions": ["layer_selected"],
+      "postconditions": ["group_committed"],
+      "supported_backends": ["offline", "krita", "android"],
+      "budget_ms": 80
+    },
+    "DRAW_HATCHING_PATCH": {
+      "version": "1.0",
+      "entrypoint": "src.compiler.primitive_ops:op_draw_hatching",
+      "stage": "shading_wash",
+      "inputs": ["HatchingGroup", "motor_profile_ref"],
+      "outputs": ["list[DRAW_STROKE]"],
+      "preconditions": ["lineart_boundary_ready"],
+      "postconditions": ["shading_committed"],
+      "supported_backends": ["offline", "krita", "android"],
+      "budget_ms": 60
+    },
+    "FILL_SOLID_SHAPE": {
+      "version": "1.0",
+      "entrypoint": "src.compiler.primitive_ops:op_fill_shape",
+      "stage": "shading_wash",
+      "inputs": ["Polygon2D", "color_srgb_u8"],
+      "outputs": ["FILL_REGION"],
+      "preconditions": ["lineart_boundary_ready"],
+      "postconditions": ["fill_committed"],
+      "supported_backends": ["offline", "krita", "android"],
+      "budget_ms": 30
+    },
+    "APPLY_SOFT_WASH": {
+      "version": "1.0",
+      "entrypoint": "src.compiler.primitive_ops:op_soft_wash",
+      "stage": "shading_wash",
+      "inputs": ["SoftBrushStroke", "color_srgb_u8"],
+      "outputs": ["DRAW_STROKE"],
+      "preconditions": ["lineart_boundary_ready"],
+      "postconditions": ["wash_committed"],
+      "supported_backends": ["offline", "krita", "android"],
+      "budget_ms": 40
+    },
+    "VERIFY": {
+      "version": "1.0",
+      "entrypoint": "src.compiler.primitive_ops:op_verify_region",
+      "stage": "any",
+      "inputs": ["check_name", "bbox_xywh"],
+      "outputs": ["VERIFY_REGION"],
+      "preconditions": [],
+      "postconditions": ["region_verified"],
+      "supported_backends": ["offline", "krita", "android"],
+      "budget_ms": 100
+    },
+    "RESTROKE_WEIGHT_ACCENT": {
+      "version": "1.0",
+      "entrypoint": "src.compiler.primitive_ops:op_draw_group",
+      "stage": "refinement",
+      "inputs": ["list[VariableWidthPolyline]", "motor_profile_ref", "brush_ref"],
+      "outputs": ["list[DRAW_STROKE]"],
+      "preconditions": ["lineart_boundary_ready"],
+      "postconditions": ["accent_reinforced"],
+      "supported_backends": ["offline", "krita", "android"],
+      "budget_ms": 50
+    },
+    "CLEAN_HIGHLIGHT_OR_OVERSHOOT": {
+      "version": "1.0",
+      "entrypoint": "src.runtime.closed_loop:op_clean_overshoot",
+      "stage": "refinement",
+      "inputs": ["bbox_xywh", "highlight_guard_tolerance"],
+      "outputs": ["VERIFY_REGION"],
+      "preconditions": ["layer_selected"],
+      "postconditions": ["highlight_cleaned"],
+      "supported_backends": ["offline", "krita", "android"],
+      "budget_ms": 60
+    }
+  }
+}

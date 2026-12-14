@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Art Theory & Textbook Prior IR (V1.1 Stub & V2 Book-Distillation Compatible)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "prior_pack_id",
+    "compatibility_target",
+    "corpus_sources",
+    "axioms",
+    "topological_rules",
+    "kinematic_laws"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "prior_pack_id": {"type": "string", "minLength": 1},
+    "compatibility_target": {"const": "OpenHandDraw-Sim_V2_BookDistiller"},
+    "corpus_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "kind", "license_status"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "kind": {"enum": ["foundational_geometric_axiom", "distilled_textbook_chapter", "atelier_curriculum"]},
+          "title": {"type": "string"},
+          "license_status": {"type": "string"}
+        }
+      }
+    },
+    "axioms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["axiom_id", "domain", "applies_to", "formal_rule", "planner_weight"],
+        "properties": {
+          "axiom_id": {"type": "string"},
+          "domain": {
+            "enum": [
+              "construction_anatomy",
+              "perspective_projection",
+              "occlusion_topology",
+              "line_weight_hierarchy",
+              "tonal_form_shading",
+              "verification_correction"
+            ]
+          },
+          "applies_to": {"type": "array", "items": {"type": "string"}},
+          "formal_rule": {"type": "object"},
+          "rationale": {"type": "string"},
+          "planner_weight": {"type": "number", "minimum": 0.0, "maximum": 5.0}
+        }
+      }
+    },
+    "topological_rules": {"type": "array", "items": {"type": "object"}},
+    "kinematic_laws": {"type": "array", "items": {"type": "object"}}
+  }
+}

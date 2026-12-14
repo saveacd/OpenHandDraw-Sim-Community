@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "OpenHandDraw-Sim Algorithm Optimization Phase 0",
+  "policy": {
+    "no_blind_repo_copy": true,
+    "commercial_license_audit_required": true,
+    "cpu_first_no_gpu_required": true,
+    "honest_provenance_no_fake_observations": true
+  },
+  "external_algorithms": [
+    {
+      "id": "EXT-01",
+      "name": "Decomposing Time-Lapse Paintings into Layers",
+      "priority": "P0",
+      "repo_url": "https://github.com/CraGL/timelapse",
+      "project_url": "https://dcgi.fel.cvut.cz/~sykorad/timelapse.html",
+      "license_status": "ACADEMIC_RESEARCH_VERIFY_BEFORE_VENDOR",
+      "integration_mode": "clean_room_cpu_algorithm",
+      "local_module": "src/distillation/stroke_inverse.py",
+      "core_ideas_adopted": [
+        "Porter-Duff alpha-compositing inversion C_out = alpha * C_s + (1 - alpha) * C_bg",
+        "Incremental translucent stroke layer recovery and over-darkening vs erasing separation",
+        "Per-stroke opacity and confidence estimation"
+      ],
+      "limitations": "Cannot uniquely recover true stylus pressure or occluded stroke order from final composited frames alone.",
+      "fallback_policy": "Falls back to adaptive signed frame-delta with explicit evidence_type='inferred' and pressure_observed=null."
+    },
+    {
+      "id": "EXT-02",
+      "name": "SketchKit / LineDrawer",
+      "priority": "P0",
+      "repo_url": "https://github.com/CISLab-HKUST/SketchKit",
+      "docs_url": "https://cislab.hkust-gz.edu.cn/projects/sketchkit/docs/",
+      "license_status": "VERIFY_UPSTREAM_BEFORE_VENDOR",
+      "integration_mode": "clean_room_cpu_algorithm",
+      "local_module": "src/distillation/stroke_inverse.py",
+      "core_ideas_adopted": [
+        "Topology-aware long-curve chaining with tangent continuity and junction splitting",
+        "Unified Stroke Graph representation with confidence and observed_or_inferred tags"
+      ],
+      "limitations": "Real video temporal observation order strictly overrides inferred perceptual order.",
+      "fallback_policy": "Uses existing src/arch_v2/rolling_planner.py:reconstruct_topology_safe_curves."
+    },
+    {
+      "id": "EXT-03",
+      "name": "DenseStep2M",
+      "priority": "P0",
+      "paper_url": "https://arxiv.org/abs/2604.26565",
+      "dataset_url": "https://huggingface.co/datasets/mingjige/DenseStep2M",
+      "license_status": "PAPER_AND_DATASET_VERIFY_CODE_AVAILABILITY",
+      "integration_mode": "clean_room_cpu_algorithm",
+      "local_module": "src/distillation/temporal_events.py",
+      "core_ideas_adopted": [
+        "5-level hierarchical event segmentation (task -> stage -> region -> technique -> stroke)",
+        "Adaptive change-point detection (PELT / sliding-window cost) instead of fixed intervals"
+      ],
+      "limitations": "Full upstream preprocessing scripts not assumed available; implemented independently from paper concepts.",
+      "fallback_policy": "Adaptive activity-burst segmentation with explicit timestamp provenance."
+    },
+    {
+      "id": "EXT-04",
+      "name": "TAPNet / TAPIR / TAPNext",
+      "priority": "P1",
+      "repo_url": "https://github.com/google-deepmind/tapnet",
+      "model_url": "https://huggingface.co/google/tapnet",
+      "license_status": "APACHE_2_0_VERIFY_WEIGHTS",
+      "integration_mode": "optional_remote_or_cpu_optical_flow_fallback",
+      "local_module": "src/distillation/canvas_registration.py",
+      "core_ideas_adopted": [
+        "Long-horizon keypoint visibility and occlusion confidence tracking",
+        "Canvas anchor point stabilization"
+      ],
+      "limitations": "General point tracker is not a native digitizer pen tracker; GPU weights optional.",
+      "fallback_policy": "CPU ORB + RANSAC + Homography/Affine + ECC + Lucas-Kanade optical flow."
+    },
+    {
+      "id": "EXT-05",
+      "name": "CoTracker",
+      "priority": "P1_RESEARCH_COMPARISON_ONLY",
+      "repo_url": "https://github.com/facebookresearch/co-tracker",
+      "license_status": "NON_COMMERCIAL_RESTRICTION_DO_NOT_BUNDLE",
+      "integration_mode": "research_reference_only_excluded_from_distribution",
+      "local_module": null,
+      "core_ideas_adopted": [],
+      "limitations": "Non-commercial license restriction; strictly excluded from production distribution.",
+      "fallback_policy": "Use CPU ORB/LK/ECC or Apache-2.0 TAPNet when remote GPU is available."
+    },
+    {
+      "id": "EXT-06",
+      "name": "VideoAgentTrek",
+      "priority": "P1",
+      "repo_url": "https://github.com/xlang-ai/VideoAgentTrek",
+      "license_status": "VERIFY_UPSTREAM_BEFORE_VENDOR",
+      "integration_mode": "clean_room_cpu_algorithm",
+      "local_module": "src/distillation/temporal_events.py",
+      "core_ideas_adopted": [
+        "Screen recording GUI vs canvas action separation",
+        "Filtering zoom/pan/rotate/undo/layer/brush UI interactions from true drawing strokes"
+      ],
+      "limitations": "General GUI agent dataset; domain-adapted for Krita/CSP/Procreate canvas borders.",
+      "fallback_policy": "Canvas-ROI transform & global-delta gating rejects UI-only frames."
+    },
+    {
+      "id": "EXT-07",
+      "name": "InstrAct",
+      "priority": "P1",
+      "paper_url": "https://arxiv.org/abs/2604.08762",
+      "project_url": "https://zyyangzy.github.io/InstrAct/",
+      "license_status": "PAPER_VERIFY_CODE_AVAILABILITY",
+      "integration_mode": "clean_room_cpu_algorithm",
+      "local_module": "src/distillation/temporal_events.py",
+      "core_ideas_adopted": [
+        "Action-centric temporal classification across 18 artist behavior labels",
+        "Soft-DTW temporal alignment for comparing kinematic stroke bursts"
+      ],
+      "limitations": "Static frame alone cannot disambiguate search vs reinforce vs erase; requires temporal delta features.",
+      "fallback_policy": "Feature-grounded 18-class temporal classifier + pure-NumPy Soft-DTW."
+    },
+    {
+      "id": "EXT-08",
+      "name": "A4: AI-aided Art Authoring",
+      "priority": "P2",
+      "paper_url": "https://ijcai.org/proceedings/2015/359",
+      "license_status": "ACADEMIC_PAPER_CONCEPT",
+      "integration_mode": "clean_room_cpu_algorithm",
+      "local_module": "src/distillation/cognitive_learning.py",
+      "core_ideas_adopted": [
+        "Lightweight linear reward & Bayesian conditional probability model R(s, a) for artist decision ranking"
+      ],
+      "limitations": "Stroke-style IRL is not full artist cognition; used strictly for transparent candidate ranking.",
+      "fallback_policy": "Multi-hypothesis conditional probability tables with 6-tier evidence grading."
+    },
+    {
+      "id": "EXT-09",
+      "name": "ProcessPainter",
+      "priority": "P2",
+      "repo_url": "https://github.com/nicolaus-huang/ProcessPainter",
+      "license_status": "VERIFY_CODE_AND_WEIGHTS_SEPARATELY",
+      "integration_mode": "representation_reference_only_no_diffusion_backend",
+      "local_module": "src/distillation/cognitive_learning.py",
+      "core_ideas_adopted": [
+        "Structured stage-to-region process sequence representation and style conditioning metadata"
+      ],
+      "limitations": "Diffusion video generation strictly forbidden as drawing execution backend.",
+      "fallback_policy": "Deterministic Stroke Graph + Skill IR process representation."
+    },
+    {
+      "id": "EXT-10",
+      "name": "Inverse Painting",
+      "priority": "P2",
+      "repo_url": "https://github.com/ArmastusChen/inverse_painting",
+      "project_url": "https://inversepainting.github.io/",
+      "license_status": "VERIFY_UPSTREAM_BEFORE_VENDOR",
+      "integration_mode": "l1_planning_reference_only",
+      "local_module": "src/distillation/cognitive_learning.py",
+      "core_ideas_adopted": [
+        "Region-level planning priors and canvas state progression for L1 cognitive hypotheses"
+      ],
+      "limitations": "Inferred plausible history must NEVER be labeled as real observed artist video data.",
+      "fallback_policy": "Strict evidence_level='INFERRED' / 'HYPOTHESIS' tagging."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "app_profile_huashijie_pro_v2",
+  "package_name": "net.huanci.hsjpro",
+  "display_name": "Huashijie Pro (画世界 Pro)",
+  "expected_version_prefix": "2.",
+  "ui_locale": "zh-CN",
+  "capabilities": {
+    "supports_stylus_pressure": true,
+    "supports_stylus_tilt": true,
+    "supports_layers": true,
+    "supports_layer_opacity": true,
+    "supports_multiply_blend": true,
+    "supports_selection_lasso": true,
+    "supports_undo_redo": true,
+    "supports_viewport_pinch_rotate": true
+  },
+  "safe_canvas_bounds_norm": {
+    "left": 0.08,
+    "top": 0.09,
+    "right": 0.92,
+    "bottom": 0.90
+  },
+  "ui_selectors": {
+    "brush_panel_desc": "画笔",
+    "eraser_panel_desc": "橡皮",
+    "layer_panel_desc": "图层",
+    "undo_desc": "撤回",
+    "menu_export_desc": "菜单"
+  },
+  "brush_mapping": {
+    "pencil_2h_guide": "素描铅笔_2H",
+    "pencil_hb_calibrated": "素描铅笔_HB",
+    "pencil_4b_dark": "炭精条_4B",
+    "pencil_hatch_fine": "排线铅笔",
+    "watercolor_wash_soft": "水彩平涂",
+    "kneaded_eraser": "可塑橡皮"
+  },
+  "recovery_policy": {
+    "on_unknown_dialog": "PAUSE_AND_RELEASE_PEN_NEVER_BLIND_CLICK",
+    "on_foreground_loss": "EMERGENCY_PENUP_IMMEDIATE",
+    "on_version_change": "REQUIRE_RECALIBRATION"
+  }
+}

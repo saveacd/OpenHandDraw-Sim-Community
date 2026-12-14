@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "ohd_geometry_types_v1.0",
+  "coordinate_spaces": {
+    "canvas_px": {
+      "origin": "top_left",
+      "x_axis": "right_positive",
+      "y_axis": "down_positive",
+      "unit": "px"
+    },
+    "object_norm_01": {
+      "origin": "bbox_top_left",
+      "x_range": [0.0, 1.0],
+      "y_range": [0.0, 1.0],
+      "unit": "normalized_ratio"
+    }
+  },
+  "types": {
+    "Point2D": {"fields": {"x": "finite_float", "y": "finite_float"}},
+    "TimedPressurePoint": {
+      "fields": {
+        "x": "finite_float",
+        "y": "finite_float",
+        "pressure": "float_0_to_1",
+        "t_ms": "non_negative_monotonic_float",
+        "tilt_x_deg": "optional_float_-90_to_90",
+        "tilt_y_deg": "optional_float_-90_to_90"
+      }
+    },
+    "VariableWidthPolyline": {
+      "fields": {
+        "points_xy": "list_min_2_Point2D",
+        "widths_px": "positive_float_list_matching_points",
+        "darkness": "float_0_to_1_list_matching_points"
+      }
+    },
+    "Polygon2D": {"fields": {"vertices_xy": "list_min_3_Point2D"}},
+    "Ellipsoid25DProxy": {
+      "fields": {
+        "center_xy": "Point2D",
+        "rx_px": "positive_float",
+        "ry_px": "positive_float",
+        "yaw_rad": "finite_float",
+        "pitch_rad": "finite_float",
+        "roll_rad": "finite_float"
+      }
+    },
+    "JointChain2D": {
+      "fields": {
+        "joints_xy": "list_min_2_Point2D",
+        "bone_widths_px": "positive_float_list"
+      }
+    },
+    "HairClumpTopology": {
+      "fields": {
+        "root_xy": "Point2D",
+        "tip_xy": "Point2D",
+        "left_boundary": "VariableWidthPolyline",
+        "right_boundary": "VariableWidthPolyline",
+        "internal_strokes": "list_VariableWidthPolyline",
+        "is_open_clump": "bool"
+      }
+    }
+  }
+}

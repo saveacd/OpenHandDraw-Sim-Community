@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=openhanddraw_bridge
+X-Python-2-Compatible=false
+Name=OpenHandDraw-Sim V1.1 Execution Bridge
+Comment=Controlled local Drawing Plan execution & empirical viewport calibration plugin for Krita 5.2 (loopback/file-queue only, zero arbitrary code execution).

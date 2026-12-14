@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Structure Hypotheses IR",
+  "type": "object",
+  "required": ["schema_version", "job_id", "source_sha256", "hypotheses"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "job_id": {"type": "string", "minLength": 1},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hypothesis_id", "object_id", "proxy_type", "score", "evidence_visibility"],
+        "properties": {
+          "hypothesis_id": {"type": "string"},
+          "object_id": {"type": "string"},
+          "proxy_type": {"type": "string"},
+          "score": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+          "selected": {"type": "boolean"},
+          "evidence_visibility": {"enum": ["visible_contour", "occluded_inferred", "indeterminate"]},
+          "parameters": {"type": "object"},
+          "guide_polylines": {"type": "array"}
+        }
+      }
+    }
+  }
+}

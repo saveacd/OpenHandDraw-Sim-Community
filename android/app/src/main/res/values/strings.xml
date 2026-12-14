@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenHandDraw-Sim V1.1</string>
+    <string name="accessibility_desc">Authorized UI &amp; stroke execution bridge for ibisPaint X and Huashijie Pro only. Never reads unrelated app screens.</string>
+</resources>

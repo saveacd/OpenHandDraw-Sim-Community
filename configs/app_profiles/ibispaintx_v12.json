@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "app_profile_ibispaintx_v12",
+  "package_name": "jp.ne.ibis.ibispaintx.app",
+  "display_name": "ibisPaint X (爱笔思画 X)",
+  "expected_version_prefix": "12.",
+  "ui_locale": "zh-CN",
+  "capabilities": {
+    "supports_stylus_pressure": true,
+    "supports_stylus_tilt": true,
+    "supports_layers": true,
+    "supports_layer_opacity": true,
+    "supports_multiply_blend": true,
+    "supports_selection_lasso": true,
+    "supports_undo_redo": true,
+    "supports_viewport_pinch_rotate": true
+  },
+  "safe_canvas_bounds_norm": {
+    "left": 0.06,
+    "top": 0.10,
+    "right": 0.94,
+    "bottom": 0.88
+  },
+  "ui_selectors": {
+    "tool_switcher_id": "jp.ne.ibis.ibispaintx.app:id/tool_button",
+    "layer_panel_id": "jp.ne.ibis.ibispaintx.app:id/layer_button",
+    "undo_button_id": "jp.ne.ibis.ibispaintx.app:id/undo_button",
+    "back_save_button_id": "jp.ne.ibis.ibispaintx.app:id/back_button"
+  },
+  "brush_mapping": {
+    "pencil_2h_guide": "Soft Mapping Bleed_2H",
+    "pencil_hb_calibrated": "Graphite Pencil_HB",
+    "pencil_4b_dark": "Pencil (Graphite)_4B",
+    "pencil_hatch_fine": "Pencil (#1)_Hatch",
+    "watercolor_wash_soft": "Watercolor (Real)",
+    "kneaded_eraser": "Eraser_Soft"
+  },
+  "recovery_policy": {
+    "on_unknown_dialog": "PAUSE_AND_RELEASE_PEN_NEVER_BLIND_CLICK",
+    "on_foreground_loss": "EMERGENCY_PENUP_IMMEDIATE",
+    "on_version_change": "REQUIRE_RECALIBRATION"
+  }
+}

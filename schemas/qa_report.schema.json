@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QA Report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job_id",
+    "protocol_id",
+    "provenance",
+    "hard_gates",
+    "visual_fidelity",
+    "process_plausibility",
+    "dual_objective_joint_pass",
+    "region_residuals",
+    "limitations_and_unverified"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "job_id": {"type": "string", "minLength": 1},
+    "protocol_id": {"type": "string", "minLength": 1},
+    "backend": {"type": "string"},
+    "provenance": {"const": "automated_brush_simulation"},
+    "hard_gates": {
+      "type": "object",
+      "required": [
+        "started_from_blank_canvas",
+        "real_brush_no_reveal_mask",
+        "complete_execution_trace",
+        "all_hard_gates_passed"
+      ],
+      "properties": {
+        "started_from_blank_canvas": {"type": "boolean"},
+        "real_brush_no_reveal_mask": {"type": "boolean"},
+        "complete_execution_trace": {"type": "boolean"},
+        "real_hardware_pressure_verified": {"type": "boolean"},
+        "all_hard_gates_passed": {"type": "boolean"}
+      }
+    },
+    "visual_fidelity": {
+      "type": "object",
+      "required": ["total_score_0_100", "target_threshold", "passed", "subscores", "raw_metrics"],
+      "properties": {
+        "total_score_0_100": {"type": "number", "minimum": 0.0, "maximum": 100.0},
+        "target_threshold": {"type": "number"},
+        "passed": {"type": "boolean"},
+        "subscores": {"type": "object"},
+        "raw_metrics": {"type": "object"}
+      }
+    },
+    "process_plausibility": {
+      "type": "object",
+      "required": [
+        "total_score_0_100",
+        "target_threshold",
+        "passed_algorithmic_gate",
+        "external_human_jury_status",
+        "subscores"
+      ],
+      "properties": {
+        "total_score_0_100": {"type": "number", "minimum": 0.0, "maximum": 100.0},
+        "target_threshold": {"type": "number"},
+        "passed_algorithmic_gate": {"type": "boolean"},
+        "external_human_jury_status": {"type": "string"},
+        "subscores": {"type": "object"}
+      }
+    },
+    "dual_objective_algorithmic_pass": {"type": "boolean"},
+    "dual_objective_joint_pass": {"type": "boolean"},
+    "region_residuals": {"type": "array", "items": {"type": "object"}},
+    "feedback_recommendations": {"type": "array", "items": {"type": "object"}},
+    "limitations_and_unverified": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Artist Skill IR Collection",
+  "type": "object",
+  "required": ["schema_version", "library_version", "skills", "capability_gaps"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "library_version": {"type": "string", "minLength": 1},
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "skill_id",
+          "knowledge_layer",
+          "scope",
+          "requires",
+          "steps",
+          "constraints",
+          "fallback",
+          "evidence",
+          "lifecycle_state"
+        ],
+        "properties": {
+          "schema_version": {"const": "1.0"},
+          "skill_id": {"type": "string", "minLength": 1},
+          "knowledge_layer": {
+            "enum": [
+              "general_art_fundamentals",
+              "style_specific",
+              "artist_personal_preference",
+              "scene_specific"
+            ]
+          },
+          "scope": {
+            "type": "object",
+            "required": ["object_type", "stage", "style"],
+            "properties": {
+              "object_type": {"type": "string"},
+              "stage": {"type": "string"},
+              "style": {"type": "string"},
+              "artist_id": {"type": ["string", "null"]}
+            }
+          },
+          "conditions": {"type": "array", "items": {"type": "object"}},
+          "requires": {"type": "array", "items": {"type": "string"}},
+          "produces": {"type": "array", "items": {"type": "string"}},
+          "learned_motor_binding": {"type": "object"},
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "type": "object",
+              "required": ["op"],
+              "properties": {
+                "op": {"type": "string"},
+                "target": {"type": "string"},
+                "motor": {"type": "string"},
+                "brush_ref": {"type": "string"},
+                "check": {"type": "string"},
+                "slot_predicate_spec": {"type": "object"},
+                "step_kinematics": {"type": "object"}
+              }
+            }
+          },
+          "constraints": {"type": "array", "items": {"type": "string"}},
+          "fallback": {"type": "string"},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["evidence_id", "source_sha256", "classification"],
+              "properties": {
+                "evidence_id": {"type": "string"},
+                "source_sha256": {"type": "string"},
+                "start_ms": {"type": ["number", "null"]},
+                "end_ms": {"type": ["number", "null"]},
+                "classification": {"enum": ["observed", "artist_stated", "inferred"]}
+              }
+            }
+          },
+          "counterexamples": {"type": "array", "items": {"type": "object"}},
+          "lifecycle_state": {
+            "enum": [
+              "LEARNED",
+              "EXPRESSIBLE",
+              "EXECUTABLE",
+              "VALIDATED",
+              "PUBLISHED",
+              "REJECTED",
+              "DEPRECATED"
+            ]
+          }
+        }
+      }
+    },
+    "capability_gaps": {
+      "type": "array",
+      "items": {"type": "object"}
+    }
+  }
+}

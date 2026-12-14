@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "brush_profile_krita_pencil2_v1",
+  "backend": "krita",
+  "software_version": "5.2.2",
+  "preset_name": "c) Pencil-2",
+  "pressure_delivery_mode": "DEGRADED_DYNAMIC_SIZE_OPACITY_NO_UINPUT",
+  "real_kernel_stylus_pressure_verified": false,
+  "viewport_calibration": {
+    "p1_screen": [
+      390,
+      405
+    ],
+    "p1_canvas": [
+      183.5,
+      82.5
+    ],
+    "p2_screen": [
+      661,
+      658
+    ],
+    "p2_canvas": [
+      454.5,
+      335.5
+    ],
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "scale_isotropy_err": 0.0
+  },
+  "empirical_calibration": {
+    "paper_luminance": 0.9608,
+    "pressure_staircase": [
+      {
+        "pressure": 0.12,
+        "measured_peak_darkness": 0.0229,
+        "measured_width_px": 0.0
+      },
+      {
+        "pressure": 0.28,
+        "measured_peak_darkness": 0.127,
+        "measured_width_px": 2.0
+      },
+      {
+        "pressure": 0.45,
+        "measured_peak_darkness": 0.2837,
+        "measured_width_px": 2.0
+      },
+      {
+        "pressure": 0.62,
+        "measured_peak_darkness": 0.4421,
+        "measured_width_px": 2.0
+      },
+      {
+        "pressure": 0.8,
+        "measured_peak_darkness": 0.5779,
+        "measured_width_px": 2.0
+      },
+      {
+        "pressure": 0.96,
+        "measured_peak_darkness": 0.7129,
+        "measured_width_px": 2.0
+      }
+    ],
+    "speed_staircase": [
+      {
+        "speed_px_s": 80.0,
+        "measured_peak_darkness": 0.4224
+      },
+      {
+        "speed_px_s": 240.0,
+        "measured_peak_darkness": 0.4223
+      },
+      {
+        "speed_px_s": 650.0,
+        "measured_peak_darkness": 0.4222
+      },
+      {
+        "speed_px_s": 1400.0,
+        "measured_peak_darkness": 0.4225
+      }
+    ],
+    "crossing_single_arm_darkness": 0.3837,
+    "crossing_center_darkness": 0.5959,
+    "crossing_shows_pigment_buildup": true,
+    "fill_patch_darkness": 0.8787,
+    "eraser_band_darkness": 0.1872,
+    "eraser_effective": true,
+    "monotonic_pressure_response": true,
+    "fitted_response_model": {
+      "darkness_ceiling": 0.85,
+      "darkness_rate_k": 1.9164,
+      "darkness_gamma": 1.9869,
+      "darkness_fit_rmse": 0.0111,
+      "width_scale_px": 2.6096,
+      "width_gamma": 0.6045,
+      "width_fit_rmse_px": 0.4485
+    }
+  }
+}

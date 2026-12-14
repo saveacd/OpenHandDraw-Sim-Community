@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "ohd_eval_protocol_v1.0_frozen",
+  "frozen_before_testing": true,
+  "description": "Pre-registered dual-objective evaluation protocol per Spec Section 11 & 11.1. Visual and Process scores are evaluated independently on the SAME execution trajectory without cherry-picking.",
+  "hard_gates": {
+    "require_blank_canvas_start": true,
+    "forbid_target_image_import_or_reveal_mask": true,
+    "require_immutable_execution_trace": true,
+    "require_automation_provenance_label": true,
+    "max_allowed_global_rigid_shift_px": 2.0,
+    "forbid_non_rigid_warping_in_eval": true
+  },
+  "visual_fidelity": {
+    "target_total_score": 95.0,
+    "target_key_region_min_score": 90.0,
+    "forbid_raw_full_image_mae_as_similarity": true,
+    "foreground_mask_definition": "union(target_foreground_dilated_2px, rendered_foreground_dilated_2px)",
+    "weights": {
+      "structure_proportion": 20.0,
+      "contour_centerline": 25.0,
+      "width_stroke_morphology": 15.0,
+      "ink_tone_value": 15.0,
+      "key_details_eye_hand_hair": 15.0,
+      "color_tint": 5.0,
+      "texture_grain": 5.0
+    },
+    "penalties": {
+      "background_stray_ink_max_deduction": 15.0
+    },
+    "metric_mappings": {
+      "structure_proportion": "100 * exp(-landmark_and_bbox_rel_err / 0.06)",
+      "contour_centerline": "50 * skeleton_f1_2px + 50 * exp(-symmetric_chamfer_px / 2.5)",
+      "width_stroke_morphology": "100 * exp(-mean_rel_width_err / 0.30)",
+      "ink_tone_value": "100 * max(0, 1 - foreground_weighted_mae / 0.22)",
+      "key_details_eye_hand_hair": "mean_roi_score(eyes, hands, glasses, hair_clumps)",
+      "color_tint": "100 * exp(-chroma_ab_mae / 12.0)",
+      "texture_grain": "100 * exp(-high_freq_psd_l1 / 0.35)"
+    }
+  },
+  "process_plausibility": {
+    "target_total_score": 90.0,
+    "target_per_dimension_min_score": 80.0,
+    "weights": {
+      "structural_construction_draft": 25.0,
+      "technique_appropriateness": 25.0,
+      "causal_occlusion_and_stage_order": 20.0,
+      "motor_kinematics_consistency": 20.0,
+      "tool_usage_and_verification": 10.0
+    },
+    "verification_boundaries": {
+      "algorithmic_proxy_supported": true,
+      "external_human_expert_jury_required_for_final_signoff": true,
+      "unverified_human_jury_flag": "UNVERIFIED_EXTERNAL_HUMAN_JURY"
+    }
+  }
+}

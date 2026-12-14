@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Artwork IR",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job_id",
+    "source_sha256",
+    "coordinate_space",
+    "canvas",
+    "objects",
+    "unresolved_semantics"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "job_id": {"type": "string", "minLength": 1},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "coordinate_space": {"enum": ["canvas_px", "object_norm_01"]},
+    "color_space": {"const": "sRGB"},
+    "canvas": {
+      "type": "object",
+      "required": ["width_px", "height_px", "paper_rgb_u8"],
+      "properties": {
+        "width_px": {"type": "integer", "minimum": 1},
+        "height_px": {"type": "integer", "minimum": 1},
+        "paper_rgb_u8": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 0, "maximum": 255},
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "decomposition_summary": {
+      "type": "object",
+      "properties": {
+        "recomposition_mae": {"type": "number", "minimum": 0.0},
+        "out_of_gamut_fraction": {"type": "number", "minimum": 0.0, "maximum": 1.0}
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["object_id", "object_type", "bbox_xywh", "confidence", "evidence_kind"],
+        "properties": {
+          "object_id": {"type": "string", "minLength": 1},
+          "object_type": {"type": "string", "minLength": 1},
+          "parent_id": {"type": ["string", "null"]},
+          "paired_id": {"type": ["string", "null"]},
+          "occluded_by": {"type": "array", "items": {"type": "string"}},
+          "bbox_xywh": {
+            "type": "array",
+            "items": {"type": "number"},
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+          "evidence_kind": {"enum": ["measured", "estimated", "inferred"]},
+          "structural_proxy": {"type": ["object", "null"]},
+          "stroke_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "unresolved_semantics": {
+      "type": "array",
+      "items": {"type": "object"}
+    }
+  }
+}

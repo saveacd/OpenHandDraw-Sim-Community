@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "prior_pack_id": "ohd_foundational_art_theory_v1_compatible_v2",
+  "compatibility_target": "OpenHandDraw-Sim_V2_BookDistiller",
+  "corpus_sources": [
+    {
+      "source_id": "classical_projective_and_motor_axioms_v1",
+      "kind": "foundational_geometric_axiom",
+      "title": "Projective Geometry, 2.1D T-Junction Occlusion & Human Neuromotor Drawing Laws (Public Scientific Domain)",
+      "license_status": "public_domain_mathematical_principles"
+    }
+  ],
+  "axioms": [
+    {
+      "axiom_id": "AX_COARSE_TO_FINE_ENVELOPE",
+      "domain": "construction_anatomy",
+      "applies_to": ["head", "eye", "hand", "hair_group", "character"],
+      "formal_rule": {
+        "invariant": "low_frequency_envelope_precedes_high_curvature_contour",
+        "max_guide_darkness": 0.28,
+        "required_hull_coverage_min": 0.70
+      },
+      "rationale": "Establish global 2.5D proportion, symmetry axis, and volume placement with light construction lines before committing dark contour edges.",
+      "planner_weight": 1.5
+    },
+    {
+      "axiom_id": "AX_BILATERAL_FACIAL_ALIGNMENT",
+      "domain": "perspective_projection",
+      "applies_to": ["head", "eye", "eyebrow", "eyewear_glasses"],
+      "formal_rule": {
+        "invariant": "paired_landmarks_share_perspective_parallel_axis",
+        "max_tilt_discrepancy_deg": 6.0
+      },
+      "rationale": "Paired anatomical features (left/right eyes, brows, glasses rims) lie on conjugate cross-axes of the cranium ellipsoid.",
+      "planner_weight": 1.3
+    },
+    {
+      "axiom_id": "AX_T_JUNCTION_OCCLUSION_CAUSALITY",
+      "domain": "occlusion_topology",
+      "applies_to": ["*"],
+      "formal_rule": {
+        "invariant": "continuous_occluding_bar_anchors_terminated_stem",
+        "collinear_bar_cos_min": 0.80
+      },
+      "rationale": "At a T-junction (Kanizsa / Nitzberg-Mumford 2.1D sketch), the collinear through-curve belongs to the foreground occluder or bounding rim, while the terminating stem is occluded or anchored to it.",
+      "planner_weight": 1.4
+    },
+    {
+      "axiom_id": "AX_LINE_WEIGHT_ACCENT_HIERARCHY",
+      "domain": "line_weight_hierarchy",
+      "applies_to": ["*"],
+      "formal_rule": {
+        "invariant": "silhouette_and_occlusion_creases_exceed_interior_detail_weight",
+        "restroke_darkness_threshold": 0.52
+      },
+      "rationale": "Artists reinforce weight-bearing outer contours, shadow turns, and lash/jaw creases via deliberate overlapping restrokes rather than uniform mechanical wireframes.",
+      "planner_weight": 1.2
+    },
+    {
+      "axiom_id": "AX_BOUNDARY_CONTAINMENT_BEFORE_SHADING",
+      "domain": "tonal_form_shading",
+      "applies_to": ["*"],
+      "formal_rule": {
+        "invariant": "bounding_contours_precede_interior_hatching_and_wash",
+        "follow_minor_structure_tensor_streamlines": true
+      },
+      "rationale": "Structural boundaries define tonal containment regions; subsequent pencil hatching follows form cross-contours or consistent diagonal rhythm while preserving specular highlights.",
+      "planner_weight": 1.3
+    },
+    {
+      "axiom_id": "AX_HAIR_ROOT_TO_TIP_TAPER",
+      "domain": "construction_anatomy",
+      "applies_to": ["hair_clump", "hair_group", "hair_braid"],
+      "formal_rule": {
+        "invariant": "root_to_tip_directed_flow_with_terminal_pressure_release",
+        "exit_taper_min_fraction": 0.22
+      },
+      "rationale": "Hair strands originate from scalp whorls/arches with stable anchor pressure and release rapidly toward converging tips.",
+      "planner_weight": 1.4
+    }
+  ],
+  "topological_rules": [
+    {
+      "rule_id": "TOPO_T_BAR_BEFORE_STEM",
+      "junction_type": "T_JUNCTION",
+      "order_preference": "bar_before_stem",
+      "confidence_boost": 0.25
+    },
+    {
+      "rule_id": "TOPO_Y_CONVERGENCE_BOUNDARIES_BEFORE_INTERIOR",
+      "junction_type": "Y_JUNCTION",
+      "order_preference": "outer_pair_before_interior_strands",
+      "confidence_boost": 0.30
+    }
+  ],
+  "kinematic_laws": [
+    {
+      "law_id": "KIN_VIVIANI_TWO_THIRDS_POWER_LAW",
+      "formula": "v(s) = gamma * (kappa(s) + kappa_0)^(-beta), beta ~= 0.333",
+      "reference": "Lacquaniti, Terzuolo, & Viviani (1983)"
+    },
+    {
+      "law_id": "KIN_PLAMONDON_SIGMA_LOGNORMAL",
+      "formula": "v_impulse(t) = D / (sqrt(2*pi)*sigma*(t-t0)) * exp(-(ln(t-t0)-mu)^2 / (2*sigma^2))",
+      "reference": "Plamondon (1995) Kinematic Theory of Rapid Human Movements"
+    }
+  ]
+}

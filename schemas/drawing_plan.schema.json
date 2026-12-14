@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Drawing Plan IR",
+  "type": "object",
+  "required": ["schema_version", "job_id", "coordinate_space", "canvas", "actions"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "job_id": {"type": "string", "minLength": 1},
+    "source_sha256": {"type": "string"},
+    "coordinate_space": {"const": "canvas_px"},
+    "seed": {"type": "integer"},
+    "compiler_mode": {"type": "string"},
+    "canvas": {
+      "type": "object",
+      "required": ["width_px", "height_px"],
+      "properties": {
+        "width_px": {"type": "integer", "minimum": 1},
+        "height_px": {"type": "integer", "minimum": 1},
+        "paper_rgb_u8": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 0, "maximum": 255},
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["action_id", "op", "requires"],
+        "properties": {
+          "action_id": {"type": "string", "minLength": 1},
+          "op": {
+            "enum": [
+              "CREATE_CANVAS",
+              "CREATE_LAYER",
+              "SELECT_LAYER",
+              "SET_LAYER_OPACITY",
+              "SET_BLEND_MODE",
+              "SET_BRUSH",
+              "SET_SIZE",
+              "SET_OPACITY",
+              "SET_COLOR",
+              "DRAW_STROKE",
+              "DRAW_GROUP",
+              "FILL_REGION",
+              "SELECT_REGION",
+              "CLEAR_SELECTION",
+              "ERASE_STROKE",
+              "SET_VIEWPORT",
+              "VERIFY_REGION",
+              "CHECKPOINT",
+              "UNDO",
+              "SAVE_PROJECT",
+              "EXPORT_IMAGE"
+            ]
+          },
+          "object_id": {"type": ["string", "null"]},
+          "skill_ref": {"type": ["string", "null"]},
+          "stage": {"type": ["string", "null"]},
+          "layer": {"type": ["string", "null"]},
+          "brush_ref": {"type": ["string", "null"]},
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["x", "y", "pressure", "t_ms"],
+              "properties": {
+                "x": {"type": "number"},
+                "y": {"type": "number"},
+                "pressure": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+                "t_ms": {"type": "number", "minimum": 0.0}
+              }
+            }
+          },
+          "requires": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

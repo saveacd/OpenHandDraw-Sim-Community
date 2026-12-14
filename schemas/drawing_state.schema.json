@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Drawing State IR",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job_id",
+    "seq_no",
+    "runtime_state",
+    "current_stage",
+    "satisfied_predicates",
+    "committed_action_ids"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "job_id": {"type": "string", "minLength": 1},
+    "seq_no": {"type": "integer", "minimum": 0},
+    "runtime_state": {
+      "enum": [
+        "IDLE",
+        "PREFLIGHT",
+        "CALIBRATE",
+        "READY",
+        "DRAWING",
+        "VERIFY",
+        "CHECKPOINT",
+        "SAVE",
+        "DONE",
+        "PAUSED",
+        "RECOVERING",
+        "FAILED"
+      ]
+    },
+    "current_stage": {
+      "enum": ["layout", "structure_draft", "lineart", "shading_wash", "refinement", "completed"]
+    },
+    "active_layer": {"type": ["string", "null"]},
+    "active_brush": {"type": ["string", "null"]},
+    "satisfied_predicates": {"type": "array", "items": {"type": "string"}},
+    "committed_action_ids": {"type": "array", "items": {"type": "string"}},
+    "snapshot_path": {"type": ["string", "null"]},
+    "stage_error_tolerance": {"type": "number", "minimum": 0.0}
+  }
+}

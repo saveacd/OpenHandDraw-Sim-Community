@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "project_license": "Apache-2.0",
+  "audited_at": "2026-12-04T17:15:00Z",
+  "dependencies": [
+    {"name": "Python", "version": "3.12.16", "license": "PSF-2.0", "scope": "runtime"},
+    {"name": "numpy", "version": ">=1.26", "license": "BSD-3-Clause", "scope": "core_math"},
+    {"name": "scipy", "version": ">=1.12", "license": "BSD-3-Clause", "scope": "optimization_splines"},
+    {"name": "scikit-image", "version": ">=0.22", "license": "BSD-3-Clause", "scope": "skeleton_ridges"},
+    {"name": "opencv-python-headless", "version": ">=4.9", "license": "Apache-2.0", "scope": "vision_stabilize"},
+    {"name": "networkx", "version": ">=3.2", "license": "BSD-3-Clause", "scope": "graphs_dag"},
+    {"name": "jsonschema", "version": ">=4.21", "license": "MIT", "scope": "contract_validation"},
+    {"name": "pydantic", "version": ">=2.6", "license": "MIT", "scope": "models"},
+    {"name": "fastapi", "version": ">=0.110", "license": "MIT", "scope": "distillation_server"},
+    {"name": "pybind11", "version": ">=2.11", "license": "BSD-3-Clause", "scope": "cpp17_bridge"},
+    {"name": "Eigen3", "version": "3.4.0", "license": "MPL-2.0", "scope": "cpp17_geometry"},
+    {"name": "Krita", "version": "5.2.2", "license": "GPL-3.0-only", "scope": "external_host_app_via_ipc_or_plugin"},
+    {"name": "FFmpeg", "version": "6.1.1", "license": "LGPL-2.1-or-later / GPL-2.0-or-later", "scope": "cli_subprocess_media"},
+    {"name": "Kotlin Stdlib / AndroidX", "version": "1.9.22", "license": "Apache-2.0", "scope": "android_apk"}
+  ],
+  "isolation_notes": "Krita plugin resides in krita_plugin/ and communicates with core Apache-2.0 engine over JSON/RPC files and standard IPC."
+}

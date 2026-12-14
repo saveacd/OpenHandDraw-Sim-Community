@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "constraints_id": "ohd_skill_dsl_constraints_v1.0",
+  "security": {
+    "forbid_python_eval_exec": true,
+    "forbid_shell_commands": true,
+    "forbid_fixed_training_canvas_coordinates": true,
+    "max_subskill_call_depth": 4,
+    "max_steps_per_skill": 32
+  },
+  "supported_declarative_constraints": [
+    "preserve_target_geometry",
+    "protect_specular_highlights",
+    "protect_highlights",
+    "respect_occlusion_precedence",
+    "respect_occlusion",
+    "light_construction_pressure",
+    "monotonic_root_to_tip",
+    "single_pass_no_restroke",
+    "bounded_brush_width"
+  ],
+  "allowed_condition_operators": [
+    "eq",
+    "neq",
+    "gt",
+    "gte",
+    "lt",
+    "lte",
+    "in",
+    "exists",
+    "range",
+    "and",
+    "or",
+    "not"
+  ],
+  "lifecycle_states": [
+    "LEARNED",
+    "EXPRESSIBLE",
+    "EXECUTABLE",
+    "VALIDATED",
+    "PUBLISHED",
+    "REJECTED",
+    "DEPRECATED"
+  ],
+  "promotion_rules": {
+    "forbid_empty_evidence_promotion": true,
+    "forbid_synthetic_fixture_promotion": true,
+    "min_evidence_items_for_validated": 1,
+    "require_unseen_target_compile_and_qa_test": true,
+    "knowledge_layers": [
+      "general_art_fundamentals",
+      "style_specific",
+      "artist_personal_preference",
+      "scene_specific"
+    ],
+    "conflict_priority_order": [
+      "hard_geometry_and_backend_feasibility",
+      "validated_conditional_technique",
+      "general_art_fundamentals",
+      "artist_personal_preference"
+    ]
+  }
+}

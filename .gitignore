@@ -1,0 +1,60 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# C++ / CMake / pybind11 build artifacts
+build/
+cmake-build-*/
+*.so
+*.o
+*.a
+
+# Python packaging
+dist/
+*.egg-info/
+.venv/
+
+# Android / Gradle build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Runtime caches & large temporary artifacts (keep tracked reports/summaries explicit)
+outputs/tmp/
+*.pyc
+.DS_Store
+
+# Credentials & secrets (NEVER commit)
+.env
+*.pem
+*.key
+*secret*
+*token*
+
+# V2 binary checkpoint buffers
+reports/v2/artifacts/**/checkpoints/
+
+.env.local
+
+# Local inputs, generated knowledge, canvas snapshots and recordings
+.env.*
+local_data/
+knowledge/
+reports/
+outputs/
+runs/
+*.mp4
+*.sqlite*
+*.npz
+*.kra
+
+configs/local_*.json
