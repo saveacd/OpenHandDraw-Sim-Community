@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 561" width="1120" height="561" font-family="Arial, Noto Sans CJK SC, sans-serif">
+<title>01   How drawing knowledge is distilled</title>
+<defs><marker id="a195a9e" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#195a9e"/></marker></defs>
+<defs><marker id="a9a4812" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#9a4812"/></marker></defs>
+<defs><marker id="a006e62" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#006e62"/></marker></defs>
+<rect x="2" y="2" width="1116" height="557" rx="14" fill="#f5f8fc" stroke="#d2deea" stroke-width="1.5"/>
+<text x="30" y="45" font-size="26" fill="#132e46" font-weight="700" text-anchor="start">01   How drawing knowledge is distilled</text>
+<text x="1088" y="43" font-size="18" fill="#195a9e" font-weight="700" text-anchor="end">OpenHandDraw-Sim</text>
+<rect x="30" y="84" width="237" height="127" rx="14" fill="#ffffff" stroke="#132e46" stroke-width="1.5"/>
+<text x="148.5" y="127.5" font-size="21" fill="#132e46" font-weight="700" text-anchor="middle">Books and tutorials</text>
+<text x="148.5" y="157.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">Proportion, perspective</text>
+<text x="148.5" y="182.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">Tone and worked examples</text>
+<rect x="30" y="245" width="237" height="127" rx="14" fill="#ffffff" stroke="#132e46" stroke-width="1.5"/>
+<text x="148.5" y="288.5" font-size="21" fill="#132e46" font-weight="700" text-anchor="middle">Artist recordings</text>
+<text x="148.5" y="318.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">Stroke changes, sequence</text>
+<text x="148.5" y="343.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">Canvas motion, phases</text>
+<rect x="349" y="84" width="340" height="127" rx="14" fill="#f1ebfc" stroke="#6844a7" stroke-width="1.5"/>
+<text x="519" y="127.5" font-size="21" fill="#6844a7" font-weight="700" text-anchor="middle">K-C   Cognitive knowledge</text>
+<text x="519" y="157.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">Why darken this contour?</text>
+<text x="519" y="182.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">Scope, action, rationale, evidence</text>
+<rect x="349" y="245" width="340" height="127" rx="14" fill="#e3f6f0" stroke="#006e62" stroke-width="1.5"/>
+<text x="519" y="288.5" font-size="21" fill="#006e62" font-weight="700" text-anchor="middle">K-E   Execution knowledge</text>
+<text x="519" y="318.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">How does the stroke taper?</text>
+<text x="519" y="343.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">Align, difference, track and fit</text>
+<rect x="766" y="84" width="324" height="288" rx="14" fill="#e5f0ff" stroke="#195a9e" stroke-width="1.5"/>
+<text x="928" y="169" font-size="21" fill="#195a9e" font-weight="700" text-anchor="middle">DKH   Drawing Knowledge Hub</text>
+<text x="928" y="199" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">Cognitive cards → L1 planning</text>
+<text x="928" y="224" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">Skill models → L2 binding / L3</text>
+<text x="928" y="249" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle"></text>
+<text x="928" y="274" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">Provenance, versions, scope</text>
+<text x="928" y="299" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">SQLite / FTS5 · JSON / NPZ</text>
+<path d="M267 147H347" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<path d="M267 309H347" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<path d="M267 277H307V180H347" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<path d="M689 147H764" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<path d="M689 309H764" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<path d="M928 372V410" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<rect x="30" y="412" width="1060" height="120" rx="14" fill="#ffffff" stroke="#132e46" stroke-width="1.5"/>
+<text x="560" y="452" font-size="21" fill="#132e46" font-weight="700" text-anchor="middle">Worked example    /    Drawing an upper eyelid</text>
+<text x="560" y="482" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">K-C   Emphasize the upper lid while preserving highlights    →    K-E   Shape speed, pressure and taper</text>
+<text x="560" y="507" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">Test    /    Hold other inputs fixed and inspect both the stroke and the resulting pixels</text>
+</svg>

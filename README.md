@@ -1,24 +1,43 @@
-<div align="center">
-
 # OpenHandDraw-Sim
 
-**一张线稿，如果要从白纸开始画，第一笔落在哪里？**
+**从画理到笔迹，让 AI 规划每一步，让本地算法落下每一笔。**
 
-[English](README.en.md) · [跑一次绘画](#跑一次绘画) · [读懂笔迹](#读懂笔迹) · [参与实验](#参与实验)
+[English](README.en.md) · [双通道蒸馏](#双通道蒸馏) · [绘画执行架构](#绘画执行架构) · [离线体验](#离线体验) · [验证知识贡献](#验证知识贡献)
 
-![左侧为程序生成的水母线稿，右侧为引擎按记录的动作顺序在 CPU 画布上重绘的过程](assets/jellyfish.gif)
+画一只眼睛，画师会决定哪里加重、哪里留白，还要在几毫米的线条里完成提按和收锋。**前一个问题关乎判断，后一个问题关乎动作。** OpenHandDraw-Sim 研究怎样把两者联系起来，在忠于参考图的同时，生成可以观察、回放和检验的绘画过程。
 
-<sub>原创参数曲线输入 · 213 个动作 · 每 4 个动作采样一帧 · CPU 离线回放</sub>
+系统从绘画书籍和真人绘画录像中提取知识。给定一张新原画，AI 规划器可以检索画理、安排绘制顺序，编译器把策略转换为约束，本地 CPU 再生成带时间和压力的笔迹，在软件画布或 Krita 中分批作画。画布回读让系统有机会在下一笔之前修正判断。
 
-</div>
+## 双通道蒸馏
 
-OpenHandDraw-Sim 是一个研究**绘画过程**的开源实验室。给它一张参考图，你可以拿到绘制计划、带时间和压力的笔迹、画布反馈与最终图像。把画面停在任意一笔，沿着动作 ID 往回查，就能看到这笔属于哪个任务、走了什么路径、画完后还有哪些区域没达标。
+[![绘画知识蒸馏系统。书籍与真人录像经认知和技法两条通道进入 DKH，分别服务于规划和执行。](assets/distillation.svg)](assets/distillation.svg)
 
-上面这只水母也留下了一个值得研究的问题。线条看起来已经很完整，为什么系统仍然报告部分失败？往下跑一遍，就能自己检查它的判断。
+这里的“蒸馏”指把材料整理成**能检索的经验和能执行的参数**。新增一条画理或替换一组运笔参数，可以通过知识版本管理完成，无需重新训练绘图模型。
 
-## 跑一次绘画
+| 通道 | 从材料中提取什么 | 以画眼睛为例 |
+| --- | --- | --- |
+| **K-C 认知知识** · 为什么这样画 | 适用对象、条件、推荐动作、理由、反例和来源证据 | 上眼睑遮住虹膜时，强调瞳孔上方的短弧，保留高光。下眼睑不必整圈描重。 |
+| **K-E 执行知识** · 具体怎样画 | 轨迹、节奏、线宽变化、运笔参数及其适用范围 | 沿弧线调整速度和压力，临近眼角逐渐提笔，观察线尾是否自然变细。 |
 
-在 Linux 上准备 Python 3.11+、对应的开发头文件和支持 C++17 的编译器。以下示例在 Python 3.12 和 GCC 上验证。安装依赖需要联网，之后示例可离线运行，无需 GPU、模型密钥、Krita 或额外数据集。
+书籍和录像是材料来源，K-C 和 K-E 按用途划分。一段录像既能提供落笔顺序的线索，也能用于估计运动参数。[视频分析](src/distillation)先对齐画布，尽量消除缩放和平移的影响，再从连续帧的变化中提取笔迹。普通录像能看到墨迹变化，**真实压感和画师意图仍需额外证据**。
+
+[DKH 绘画知识中枢](src/v2/dkh.py)用 Markdown、JSON 和 NPZ 保存卡片、规则与数值模型，用 SQLite / FTS5 建立可重建的索引。知识条目关联证据和版本，便于追查一项建议从何而来，以及某次运行使用了哪一版知识。
+
+## 绘画执行架构
+
+[![V2.0 R2 总工程架构。原画经几何分析、视觉锚定、认知规划和编译后交给仿生执行引擎。画布读数用于局部反馈与条件重规划。](assets/architecture.svg)](assets/architecture.svg)
+
+以上两图按项目原始架构图重绘。V2.0 R2 是架构设计版本，图中的案例回流代表长期目标。下面沿着上眼睑这条线，看看各层怎样交接。
+
+1. **找到要画的线。** M1/M2 分解原画、提取[几何笔画](src/m2_vectorizer.cpp)。[VAM 视觉锚定](src/v2/vam.py)尝试把线段关联到眼睛等区域，无法可靠归属的几何仍可保留。区域标签是否正确需要另行验证。
+2. **L1 决定画什么、何时画。** [认知规划器](src/v2/llm_planner.py)在启用知识时可检索 K-C，结合原画和区域信息选择策略。例如先确认轮廓，再决定哪里需要加重。
+3. **L2 确认计划能否执行。** [PDL 编译器与 HDA 仲裁](src/v2/pdl_compiler.py)校验任务依赖、区域和算子约束。若加粗会破坏原画的硬性保真约束，保真约束优先。互相矛盾的必做与禁止要求可触发停止和上报。
+4. **L3 生成实际笔迹。** [仿生运动与技法算子](src/v2/bionic_motor.py)负责运动生成、技法执行与有限精度控制，对应图中的 MFE、HTE 和 HVM。可用的 K-E 模型经绑定后参与速度、提按、收锋等参数计算。[执行循环](src/v2/v2_production_runner.py)分批发送动作。
+5. **M4 回读，M5 检验。** [画布适配器](src/arch_v2/canvas_adapter.py)提供当前像素，供后续批次调整。启用在线补救且请求预算允许时，失败任务可回到 L1 重新规划。[独立评价模块](src/arch_v2/m5_v2_evaluator.py)提供几何、时序和像素核验方法。
+
+## 离线体验
+
+在 Linux 上准备 Python 3.11+、对应的开发头文件和支持 C++17 的编译器。以下示例在 Python 3.12 和 GCC 上验证。安装依赖需要联网，之后两个示例均可离线运行，无需 GPU、模型密钥、Krita 或额外数据集。
 
 ```bash
 git clone https://github.com/saveacd/OpenHandDraw-Sim-Community.git
@@ -26,6 +45,34 @@ cd OpenHandDraw-Sim-Community
 python3 -m venv .venv
 source .venv/bin/activate
 CC=gcc CXX=g++ python -m pip install -e '.[dev]'
+```
+
+### 实验一 · 把画理存入知识库
+
+[这段原创笔记](examples/eyelid.md)描述了上眼睑的轻重。运行后查看检索出的概念、适用对象和反例。
+
+```bash
+python -m tools.v2_book_distiller --book examples/eyelid.md \
+  --knowledge-root outputs/eye-lab --release-id eye_demo \
+  --report-out outputs/eye-lab/report.json
+
+python - <<'PY'
+from src.v2.dkh import DrawingKnowledgeHub
+hub = DrawingKnowledgeHub("outputs/eye-lab")
+card = hub.search("eyelid", release_id="eye_demo")[0]["card"]
+print(card["concept"], card["applicable_objects"], card["counter_examples"])
+PY
+```
+
+本例用离线规则提取出 **1 张 K-C 卡片、0 条 K-E 规则**。它演示了知识的提取、入库和检索。要研究卡片能否改变规划，还需在绘画运行中显式使用对应知识版本。
+
+### 实验二 · 观察算法如何逐笔作画
+
+![程序生成的水母参考图与 CPU 画布上的逐笔回放](assets/jellyfish.gif)
+
+这个独立示例关闭了两条知识通道，方便单独检查几何和执行。动图展示 213 个动作，每 4 个动作采样一帧。
+
+```bash
 python -m examples.demo
 ```
 
@@ -54,14 +101,11 @@ python -m examples.demo --image sketch.png --out outputs/my-sketch
 
 **水母实验的实测结果**为 `PARTIAL_WITH_FAILURES`。9 个线稿任务完成，8 个明暗任务失败，1 个明暗任务跳过。模型请求为 0。这个例子展示了几何重绘与动作重放。线条重合度无法证明用笔像真人，也无法说明明暗阶段已经完成。
 
-## 从图像到一笔
+## 验证知识贡献
 
-| 研究方向 | 代码入口 | 可以动手验证的事 |
-| --- | --- | --- |
-| 视觉与拓扑 | [矢量化](src/m2_vectorizer.cpp) · [笔画图](src/stroke_graph) · [区域归属](src/v2/vam.py) | 两条曲线相交时，哪些线段会被连在一起？ |
-| 计划与约束 | [规划](src/v2/llm_planner.py) · [技法编译](src/v2/pdl_compiler.py) | 一个区域的优先级怎样传给下游？ |
-| 运笔与画布 | [运动模型](src/v2/bionic_motor.py) · [画布适配](src/arch_v2/canvas_adapter.py) · [执行循环](src/v2/v2_production_runner.py) | 沿弧长观察速度、压力和收锋，比较反馈前后的动作 |
-| 视频蒸馏 | [画布配准](src/distillation/canvas_registration.py) · [运动反演](src/distillation/deep_motion_inverter.py) · [知识库](src/v2/dkh.py) | 区分逐帧观测、轨迹估计与模型推断 |
+一条知识被检索到之后，还要检查它是否适用、是否编译进任务、是否改变最终保留的动作。运行摘要中的 `ke_model_runtime_telemetry` 可用于追踪执行模型。**`APPLIED` 只能说明模型参与了执行，`EFFECTIVE` 需要额外的对照证据。**
+
+例如要验证收锋技法，可以固定原画、计划、笔刷与随机种子，只切换压力模型。比较末端压力、线宽和画布像素，再检查是否损伤轮廓。仓库提供[认知配对实验](tools/run_v4_cognitive_pair.py)和[压力回放对照](tools/replay_v4_pressure_pair.py)工具。实验需要相应输入和知识版本。单次终图得分不足以证明某项技法有效，自动筛选成功案例并持续改进知识库仍待验证。
 
 ### 实验性功能
 

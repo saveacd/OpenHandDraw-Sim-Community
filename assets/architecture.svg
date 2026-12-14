@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 668" width="1120" height="668" font-family="Arial, Noto Sans CJK SC, sans-serif">
+<title>02   从原画到真实画布   /   V2.0 R2 架构</title>
+<defs><marker id="a195a9e" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#195a9e"/></marker></defs>
+<defs><marker id="a9a4812" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#9a4812"/></marker></defs>
+<defs><marker id="a006e62" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#006e62"/></marker></defs>
+<rect x="2" y="2" width="1116" height="664" rx="14" fill="#f5f8fc" stroke="#d2deea" stroke-width="1.5"/>
+<text x="30" y="45" font-size="26" fill="#132e46" font-weight="700" text-anchor="start">02   从原画到真实画布   /   V2.0 R2 架构</text>
+<text x="1088" y="43" font-size="18" fill="#195a9e" font-weight="700" text-anchor="end">OpenHandDraw-Sim</text>
+<rect x="30" y="113" width="218" height="119" rx="14" fill="#ffffff" stroke="#132e46" stroke-width="1.5"/>
+<text x="139" y="152.5" font-size="21" fill="#132e46" font-weight="700" text-anchor="middle">M1 / M2   原画</text>
+<text x="139" y="182.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">结构分解 · 轮廓反演</text>
+<text x="139" y="207.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">生成几何原语</text>
+<rect x="291" y="113" width="218" height="119" rx="14" fill="#e5f0ff" stroke="#195a9e" stroke-width="1.5"/>
+<text x="400" y="152.5" font-size="21" fill="#195a9e" font-weight="700" text-anchor="middle">VAM   视觉锚定</text>
+<text x="400" y="182.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">几何与区域对应</text>
+<text x="400" y="207.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">保留未归属线段</text>
+<rect x="552" y="113" width="239" height="119" rx="14" fill="#f1ebfc" stroke="#6844a7" stroke-width="1.5"/>
+<text x="671.5" y="152.5" font-size="21" fill="#6844a7" font-weight="700" text-anchor="middle">L1   认知规划</text>
+<text x="671.5" y="182.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">检索 K-C · 选择策略</text>
+<text x="671.5" y="207.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">输出分区绘画计划</text>
+<rect x="834" y="113" width="256" height="119" rx="14" fill="#f1ebfc" stroke="#6844a7" stroke-width="1.5"/>
+<text x="962" y="152.5" font-size="21" fill="#6844a7" font-weight="700" text-anchor="middle">L2   PDL 编译</text>
+<text x="962" y="182.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">校验依赖 · 绑定技法</text>
+<text x="962" y="207.5" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">生成可执行约束</text>
+<path d="M248 172H289" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<path d="M509 172H550" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<path d="M791 172H832" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<path d="M962 232V291" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<rect x="834" y="293" width="256" height="126" rx="14" fill="#e5f0ff" stroke="#195a9e" stroke-width="1.5"/>
+<text x="962" y="336" font-size="21" fill="#195a9e" font-weight="700" text-anchor="middle">HDA   冲突仲裁</text>
+<text x="962" y="366" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">权衡结构与技法</text>
+<text x="962" y="391" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">检查执行能力与限制</text>
+<rect x="345" y="293" width="446" height="126" rx="14" fill="#e3f6f0" stroke="#006e62" stroke-width="1.5"/>
+<text x="568" y="336" font-size="21" fill="#006e62" font-weight="700" text-anchor="middle">L3   仿生执行引擎   /   CPU</text>
+<text x="568" y="366" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">MFE 运动生成 · HTE 技法执行 · HVM 有限精度</text>
+<text x="568" y="391" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">按批次生成带时序、压力的笔迹</text>
+<rect x="30" y="293" width="272" height="126" rx="14" fill="#ffffff" stroke="#132e46" stroke-width="1.5"/>
+<text x="166" y="336" font-size="21" fill="#132e46" font-weight="700" text-anchor="middle">M4   画布</text>
+<text x="166" y="366" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">CPU 画布 / Krita</text>
+<text x="166" y="391" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">落笔并回读像素</text>
+<path d="M834 356H793" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<path d="M345 356H304" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<path d="M155 293V264H672V234" stroke="#9a4812" stroke-linejoin="round" stroke-width="2.4" stroke-dasharray="7 5" fill="none" marker-end="url(#a9a4812)"/>
+<text x="413" y="258" font-size="16" fill="#9a4812" font-weight="700" text-anchor="middle">异常回退 · 受请求预算限制</text>
+<path d="M235 419V453H562V421" stroke="#006e62" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a006e62)"/>
+<text x="397" y="448" font-size="16" fill="#006e62" font-weight="700" text-anchor="middle">局部反馈修正</text>
+<path d="M116 419V489" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<rect x="30" y="491" width="272" height="114" rx="14" fill="#e5f0ff" stroke="#195a9e" stroke-width="1.5"/>
+<text x="166" y="528" font-size="21" fill="#195a9e" font-weight="700" text-anchor="middle">M5   独立评价</text>
+<text x="166" y="558" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">几何 · 笔迹 · 时序</text>
+<text x="166" y="583" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">核对画布与动作证据</text>
+<rect x="377" y="491" width="345" height="114" rx="14" fill="#ffffff" stroke="#132e46" stroke-width="1.5"/>
+<text x="549.5" y="528" font-size="21" fill="#132e46" font-weight="700" text-anchor="middle">案例验证</text>
+<text x="549.5" y="558" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">保留成功与失败样本</text>
+<text x="549.5" y="583" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">对照实验检验知识贡献</text>
+<rect x="797" y="491" width="293" height="114" rx="14" fill="#e3f6f0" stroke="#006e62" stroke-width="1.5"/>
+<text x="943.5" y="528" font-size="21" fill="#006e62" font-weight="700" text-anchor="middle">DKH   知识更新</text>
+<text x="943.5" y="558" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">审核证据 · 管理版本</text>
+<text x="943.5" y="583" font-size="17" fill="#132e46" font-weight="400" text-anchor="middle">供后续规划与执行使用</text>
+<path d="M302 548H375" stroke="#195a9e" stroke-linejoin="round" stroke-width="2.4" fill="none" marker-end="url(#a195a9e)"/>
+<path d="M722 548H795" stroke="#9a4812" stroke-linejoin="round" stroke-width="2.4" stroke-dasharray="7 5" fill="none" marker-end="url(#a9a4812)"/>
+<text x="560" y="644" font-size="17" fill="#9a4812" font-weight="400" text-anchor="middle">橙色虚线表示有条件的路径。案例回流是设计目标，需要独立验证。</text>
+</svg>
